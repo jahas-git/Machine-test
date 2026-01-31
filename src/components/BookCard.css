@@ -1,42 +1,63 @@
-.book-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.book-card-modern {
+  transition: transform 0.3s, box-shadow 0.3s;
   cursor: pointer;
+  background-color: #ffffff;
 }
 
-.book-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+.book-card-modern:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
 }
 
-.image-wrapper {
+.image-wrapper-modern {
   position: relative;
   overflow: hidden;
+  border-bottom: 1px solid #f0f0f0;
 }
 
-.book-img {
+.book-img-modern {
   width: 100%;
-  height: 130px;
+  height: 220px;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s;
 }
 
-.book-card:hover .book-img {
+.book-card-modern:hover .book-img-modern {
   transform: scale(1.05);
 }
 
-.overlay {
+.overlay-modern {
   position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
   color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
   opacity: 0;
-  transition: opacity 0.3s ease;
-  font-weight: 600;
+  transition: opacity 0.3s;
 }
 
-.book-card:hover .overlay {
+.book-card-modern:hover .overlay-modern {
   opacity: 1;
+}
+
+.card-body-modern {
+  padding: 1rem;
+  background-color: #fefefe;
+  display: flex;
+  flex-direction: column;
+}
+
+.btn-modern {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: none;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-modern:hover {
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  transform: scale(1.05);
 }

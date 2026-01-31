@@ -12,6 +12,7 @@ import {
 } from "react-bootstrap";
 import { useCart } from "../context/CartContext";
 import { toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 
 const API_KEY = import.meta.env.VITE_BOOKS_API_KEY;
 
@@ -35,7 +36,6 @@ const BookDetails = () => {
       );
       setBook(res.data);
 
-      // Generate a random price between 100 and 2000
       const randomPrice = Math.floor(Math.random() * (2000 - 100 + 1)) + 100;
       setPrice(randomPrice);
     } catch (error) {
@@ -46,7 +46,6 @@ const BookDetails = () => {
   };
 
   const handleAddToCart = () => {
-    // Pass price along with book to the cart
     addToCart({ ...book, price });
 
     toast.success(`${book.volumeInfo.title} added to cart`, {
@@ -121,6 +120,18 @@ const BookDetails = () => {
           </Row>
         </Card.Body>
       </Card>
+         <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="colored"
+      />
     </Container>
   );
 };

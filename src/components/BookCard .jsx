@@ -10,7 +10,7 @@ const BookCard = ({ book }) => {
   const { addToCart } = useCart();
 
   const handleAddToCart = (e) => {
-    e.stopPropagation(); 
+    e.stopPropagation();
     addToCart(book);
 
     toast.success(`${info.title} added to cart!`, {
@@ -24,43 +24,53 @@ const BookCard = ({ book }) => {
     });
   };
 
+  // Use largest available image
+  const imageUrl =
+    info.imageLinks?.extraLarge ||
+    info.imageLinks?.large ||
+    info.imageLinks?.medium ||
+    info.imageLinks?.thumbnail ||
+    "https://via.placeholder.com/250x350";
+
   return (
     <Card
-      className="h-100 shadow-sm border-0 book-card rounded-4 overflow-hidden"
+      className="book-card-modern h-100 border-0 shadow-sm rounded-4 overflow-hidden"
       onClick={() => navigate(`/book/${book.id}`)}
       role="button"
     >
-      <div className="image-wrapper">
+      <div className="image-wrapper-modern">
         <Card.Img
           variant="top"
-          className="book-img"
-       src={info.imageLinks?.smallThumbnail || "https://via.placeholder.com/150"}
+          className="book-img-modern"
+          src={imageUrl}
           alt={info.title}
         />
-        <div className="overlay">
+        <div className="overlay-modern">
           <span>View Details</span>
         </div>
       </div>
 
-      <Card.Body className="d-flex flex-column" style={{backgroundColor:"#c6c2ba"}}>
-        <Card.Title className="fs-6 fw-bold">{info.title || "No title available"}</Card.Title>
+      <Card.Body className="card-body-modern d-flex flex-column">
+        <Card.Title className="fs-5 fw-bold text-dark">
+          {info.title || "No Title"}
+        </Card.Title>
 
-        <Card.Text className="text-muted small mb-1">
-      <strong>Author:</strong> {info.authors?.[0] || "Not available"}
+        <Card.Text className="text-secondary small mb-1">
+          <strong>Author:</strong> {info.authors?.[0] || "Unknown"}
         </Card.Text>
 
-     <Card.Text className="text-muted small mb-2">
-          <strong>Category:</strong> {info.categories?.[0] || "Not available"}
+        <Card.Text className="text-secondary small mb-3">
+          <strong>Category:</strong> {info.categories?.[0] || "Uncategorized"}
         </Card.Text>
 
         <Button
-          variant="success"
+          variant="primary"
           size="sm"
-          className="w-100 mt-auto"
-       onClick={handleAddToCart}
+          className="w-100 mt-auto btn-modern"
+          onClick={handleAddToCart}
         >
-           Add to Cart
-      </Button>
+          Add to Cart
+        </Button>
       </Card.Body>
     </Card>
   );

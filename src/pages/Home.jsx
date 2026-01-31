@@ -105,21 +105,19 @@ const Home = ({ searchQuery }) => {
           <CategoryFilter onSelect={handleCategoryChange} />
         </Col>
 
-        {/* Books Section */}
         <Col
           md={9}
           lg={10}
           className="h-100 overflow-auto p-4"
           ref={contentRef}
         >
-          {/* Mobile categories toggle */}
           <div className="d-md-none mb-3">
             <Button
               variant="dark"
-              className="w-100"
-              onClick={() => setShowSidebar(true)}
+          className="w-100"
+             onClick={() => setShowSidebar(true)}
             >
-              ☰ Categories
+            ☰ Categories
             </Button>
           </div>
 
@@ -128,7 +126,7 @@ const Home = ({ searchQuery }) => {
 
           {loading && (
             <div className="text-center my-4">
-              <Spinner animation="border" />
+         <Spinner animation="border" />
             </div>
           )}
 
@@ -136,31 +134,30 @@ const Home = ({ searchQuery }) => {
 
           <Row className="g-4">
             {books.map((book) => (
-              <Col key={book.id} xs={12} sm={6} md={4} lg={3}>
-                <BookCard book={book} />
-              </Col>
+            <Col key={book.id} xs={12} sm={6} md={4} lg={3}>
+              <BookCard book={book} />
+             </Col>
             ))}
           </Row>
 
           {books.length > 0 && (
             <div className="d-flex justify-content-center mt-4">
               <Pagination>
-                <Pagination.Prev
-                  disabled={page === 1}
-                  onClick={() => setPage(page - 1)}
+            <Pagination.Prev
+                disabled={page === 1}
+               onClick={() => setPage(page - 1)}
                 />
                 {[...Array(maxPages)].map((_, i) => (
-                  <Pagination.Item
-                    key={i}
-                    active={page === i + 1}
-                    onClick={() => setPage(i + 1)}
-                  >
-                    {i + 1}
+                 <Pagination.Item
+                  key={i}
+                  active={page === i + 1}
+              onClick={() => setPage(i + 1)}
+                  >                  {i + 1}
                   </Pagination.Item>
                 ))}
                 <Pagination.Next
-                  disabled={books.length < limit}
-                  onClick={() => setPage(page + 1)}
+                 disabled={books.length < limit}
+                onClick={() => setPage(page + 1)}
                 />
               </Pagination>
             </div>

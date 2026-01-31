@@ -15,7 +15,7 @@ const CategoryFilter = ({ onSelect }) => {
       {categories.map((cat) => (
         <button
           key={cat}
-          onClick={() => onSelect(cat)}
+        onClick={() => onSelect(cat)}
           className="btn btn w-100 mb-2 text-start text-white"
         >
           {cat || "All Books"}

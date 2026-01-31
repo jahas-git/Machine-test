@@ -77,9 +77,8 @@ const BookDetails = () => {
   return (
     <Container className="py-5">
       <Button
-        variant="outline-secondary"
-        className="mb-4"
-        onClick={() => navigate(-1)}
+        variant="outline-secondary"  className="mb-4"
+       onClick={() => navigate(-1)}
       >
         ← Back
       </Button>
@@ -87,10 +86,10 @@ const BookDetails = () => {
       <Card className="shadow border-0">
         <Card.Body>
           <Row>
-            <Col md={4} className="text-center mb-4 mb-md-0">
+        <Col md={4} className="text-center mb-4 mb-md-0">
               <img
                 src={info.imageLinks?.thumbnail || "https://via.placeholder.com/200x300"}
-                alt={info.title}
+            alt={info.title}
                 className="img-fluid rounded shadow-sm"
                 style={{ maxHeight: "350px", objectFit: "cover" }}
               />
@@ -107,7 +106,6 @@ const BookDetails = () => {
                 <Badge bg="primary">{info.categories?.[0] || "General"}</Badge>
               </div>
 
-              {/* Show Price */}
               <h4 className="text-success mb-3">₹{price}</h4>
 
               <hr />
@@ -116,8 +114,7 @@ const BookDetails = () => {
               <p className="text-secondary mb-4">
                 {info.description || "No description available"}
               </p>
-
-              <Button variant="success" size="lg" onClick={handleAddToCart}>
+            <Button variant="success" size="lg" onClick={handleAddToCart}>
                 Add to Cart
               </Button>
             </Col>

@@ -34,7 +34,7 @@ const BookCard = ({ book }) => {
         <Card.Img
           variant="top"
           className="book-img"
-          src={info.imageLinks?.smallThumbnail || "https://via.placeholder.com/150"}
+       src={info.imageLinks?.smallThumbnail || "https://via.placeholder.com/150"}
           alt={info.title}
         />
         <div className="overlay">
@@ -46,10 +46,10 @@ const BookCard = ({ book }) => {
         <Card.Title className="fs-6 fw-bold">{info.title || "No title available"}</Card.Title>
 
         <Card.Text className="text-muted small mb-1">
-          <strong>Author:</strong> {info.authors?.[0] || "Not available"}
+      <strong>Author:</strong> {info.authors?.[0] || "Not available"}
         </Card.Text>
 
-        <Card.Text className="text-muted small mb-2">
+     <Card.Text className="text-muted small mb-2">
           <strong>Category:</strong> {info.categories?.[0] || "Not available"}
         </Card.Text>
 
@@ -57,10 +57,10 @@ const BookCard = ({ book }) => {
           variant="success"
           size="sm"
           className="w-100 mt-auto"
-          onClick={handleAddToCart}
+       onClick={handleAddToCart}
         >
            Add to Cart
-        </Button>
+      </Button>
       </Card.Body>
     </Card>
   );

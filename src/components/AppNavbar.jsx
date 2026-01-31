@@ -8,13 +8,12 @@ const AppNavbar = ({ onSearch }) => {
   const { cart } = useCart();
   const [query, setQuery] = useState('');
 
-  // Simple debounce using useEffect
   useEffect(() => {
     const timeout = setTimeout(() => {
       if (onSearch) onSearch(query);
-    }, 500); // 500ms delay
+    }, 500); 
 
-    return () => clearTimeout(timeout); // cleanup
+    return () => clearTimeout(timeout);
   }, [query, onSearch]);
 
   return (
@@ -33,9 +32,9 @@ const AppNavbar = ({ onSearch }) => {
           <Form className="d-flex mx-auto" onSubmit={(e) => e.preventDefault()}>
             <FormControl
               type="search"
-              placeholder="Search books..."
-              className="me-2"
-              value={query}
+          placeholder="Search books..."
+          className="me-2"
+           value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
             <Button variant="light" onClick={() => onSearch(query)}>
@@ -46,8 +45,8 @@ const AppNavbar = ({ onSearch }) => {
           <Nav className="ms-auto">
             <Nav.Link as={Link} to="/cart">
               Cart{" "}
-              {cart.length > 0 && (
-                <Badge bg="success" pill>{cart.length}</Badge>
+        {cart.length > 0 && (
+            <Badge bg="success" pill>{cart.length}</Badge>
               )}
             </Nav.Link>
           </Nav>

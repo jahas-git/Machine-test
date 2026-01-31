@@ -10,12 +10,11 @@ const Cart = () => {
     return (
       <Container className="py-5 text-center">
         <Alert variant="info">
-          Your cart is empty
+       Your cart is empty
         </Alert>
 
-        <Button variant="primary" onClick={() => navigate("/")}>
-          Browse Books
-        </Button>
+        <Button variant="primary" onClick={() => navigate("/")}>      Browse Books
+      </Button>
       </Container>
     );
   }
@@ -29,16 +28,15 @@ const Cart = () => {
           {cart.map((book) => {
             const info = book.volumeInfo;
 
-            return (
+         return (
               <Card key={book.id} className="mb-3 shadow-sm">
                 <Card.Body>
-                  <Row className="align-items-center">
+           <Row className="align-items-center">
                     <Col md={2}>
                       <img
                     src={
-                      info.imageLinks?.smallThumbnail ||
-                      "https://via.placeholder.com/100"
-                        }
+                      info.imageLinks?.smallThumbnail ||       "https://via.placeholder.com/100"
+                 }
                      alt={info.title}
                         className="img-fluid rounded"
                       />
@@ -46,18 +44,18 @@ const Cart = () => {
 
                     <Col md={7}>
                       <h6 className="mb-1">{info.title}</h6>
-                      <p className="text-muted small mb-0">
-                        {info.authors?.[0] || "Unknown Author"}
+                  <p className="text-muted small mb-0">
+                    {info.authors?.[0] || "Unknown Author"}
                       </p>
                       <p className="text-muted small">
                {info.categories?.[0] || "General"}
                       </p>
                     </Col>
 
-                    <Col md={3} className="text-end">
+                  <Col md={3} className="text-end">
                       <Button
                         variant="outline-danger"
-                        size="sm"
+                     size="sm"
               onClick={() => removeFromCart(book.id)}
                       >
                         Remove
